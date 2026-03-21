@@ -1,0 +1,2484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sheti Mitra Advisory Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #166534;
+      --bg-soft: #1f8a4c;
+      --card: rgba(255, 255, 255, 0.98);
+      --border: rgba(22, 101, 52, 0.1);
+      --text: #10162f;
+      --muted: #4d5875;
+      --leaf: #1f8a4c;
+      --leaf-dark: #166534;
+      --soil: #1f8a4c;
+      --sky: #1f8a4c;
+      --sun: #ffd166;
+      --danger: #d64545;
+      --warn: #e58b17;
+      --ok: #189b67;
+      --shadow: 0 22px 52px rgba(16, 74, 40, 0.22);
+      --radius: 24px;
+      --font: "Poppins", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% -5%, rgba(74, 222, 128, 0.22), transparent 28%),
+        repeating-linear-gradient(140deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 12px),
+        linear-gradient(180deg, #166534 0%, #14532d 52%, #0f3f23 100%);
+      min-height: 100vh;
+      padding: 14px;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .app { max-width: 1320px; margin: 0 auto; display: grid; gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      padding: 18px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1.6fr 0.7fr;
+      min-height: 162px;
+      background:
+        linear-gradient(180deg, rgba(4, 82, 54, 0.16), rgba(4, 82, 54, 0.24)),
+        url("https://vistaar.da.gov.in/assets/farmerBackground-BceDijak.svg") center/cover no-repeat;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(8, 38, 28, 0.12), rgba(8, 38, 28, 0.18)),
+        radial-gradient(circle at 76% 22%, rgba(255,255,255,0.18), transparent 12%),
+        linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 42%;
+      background: linear-gradient(180deg, rgba(7, 92, 30, 0), rgba(7, 92, 30, 0.16));
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255,255,255,0.9);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      font-size: clamp(28px, 4.4vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+      color: #ffffff;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      max-width: 100%;
+    }
+    h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    p {
+      color: rgba(255,255,255,0.82);
+      line-height: 1.62;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .status-box {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border-radius: 24px;
+      padding: 16px;
+      display: grid;
+      gap: 8px;
+      min-height: 100%;
+    }
+
+    .status-label {
+      color: rgba(255,255,255,0.68);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+    }
+
+    body.lang-mr .hero {
+      grid-template-columns: 1.35fr 0.65fr;
+    }
+
+    body.lang-mr h1 {
+      font-size: clamp(24px, 4.1vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    body.lang-mr #appSubtitle {
+      margin-top: 10px !important;
+      max-width: 92%;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    body.lang-mr .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      line-height: 1.45;
+      max-width: 92%;
+      white-space: normal;
+      border-radius: 18px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 160ms ease;
+    }
+
+    .primary { background: var(--leaf); color: #fff; }
+    .primary:hover { background: var(--leaf-dark); }
+    .ghost { background: rgba(31,138,76,0.1); color: var(--leaf); }
+
+    .lang-toggle {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.98);
+      border: 1px solid var(--border);
+      justify-self: end;
+      margin-left: auto;
+    }
+
+    .lang-btn { border-radius: 999px; padding: 9px 14px; background: transparent; color: var(--muted); font-size: 13px; }
+    .lang-btn.active { background: var(--leaf); color: white; }
+    .section-action {
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: rgba(31,138,76,0.1);
+      color: var(--leaf);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(31,138,76,0.14);
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+    .col-4 { grid-column: span 4; }
+    .col-5 { grid-column: span 5; }
+    .col-3 { grid-column: span 3; }
+    .col-8 { grid-column: span 8; }
+    .col-12 { grid-column: span 12; }
+    .col-6 { grid-column: span 6; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .section-title { display: flex; align-items: center; gap: 10px; }
+    .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(31,138,76,0.08);
+      font-size: 20px;
+    }
+
+    .profile-banner {
+      border-radius: 20px;
+      background: linear-gradient(135deg, #166534, #1f8a4c);
+      color: white;
+      padding: 16px;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .profile-row {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.35fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .profile-side {
+      display: grid;
+      gap: 10px;
+    }
+
+    .profile-side .mini-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .profile-edit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .profile-edit-card {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: white;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .profile-input {
+      width: 100%;
+      border: 1px solid rgba(31,138,76,0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      background: #fbfffc;
+      outline: none;
+    }
+
+    .profile-input:focus {
+      border-color: rgba(31,138,76,0.34);
+      box-shadow: 0 0 0 4px rgba(31,138,76,0.08);
+    }
+
+    .profile-edit-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .profile-name { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; }
+    .profile-id { margin-top: 4px; color: rgba(255,255,255,0.7); font-weight: 500; font-size: 13px; }
+    .mini-grid, .forecast-grid, .scheme-list, .advisory-list { display: grid; gap: 10px; }
+    .mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .forecast-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .scheme-list.horizontal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .advisory-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+    .tile {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: white;
+      padding: 13px;
+    }
+
+    .tile-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .tile-value {
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.48;
+    }
+
+    .square-panel {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .square-panel .advisory-list {
+      flex: 1;
+      align-content: start;
+    }
+
+    .square-panel .tile {
+      min-height: 96px;
+    }
+
+    .weather-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 16px;
+      border-radius: 20px;
+      color: white;
+      background: linear-gradient(135deg, #166534, #1f8a4c);
+    }
+
+    .weather-console {
+      margin-top: 12px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at top right, rgba(74, 222, 128, 0.16), transparent 26%),
+        linear-gradient(180deg, #166534, #14532d);
+      color: #fff;
+      padding: 16px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 18px 42px rgba(11, 20, 97, 0.24);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .weather-console-top {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .weather-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .weather-icon {
+      font-size: 48px;
+      line-height: 1;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.28));
+    }
+
+    .weather-main-temp {
+      font-size: 54px;
+      line-height: 0.95;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+    }
+
+    .weather-unit {
+      font-size: 18px;
+      color: rgba(255,255,255,0.78);
+      margin-left: 6px;
+      vertical-align: top;
+    }
+
+    .weather-meta {
+      margin-top: 8px;
+      display: grid;
+      gap: 4px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.74);
+    }
+
+    .weather-side {
+      text-align: right;
+      display: grid;
+      gap: 4px;
+      justify-items: end;
+    }
+
+    .weather-side-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .weather-side-meta {
+      font-size: 13px;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.45;
+    }
+
+    .weather-tabs {
+      display: flex;
+      gap: 18px;
+      margin-top: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 13px;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .weather-tab {
+      position: relative;
+      padding-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .weather-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -9px;
+      height: 3px;
+      border-radius: 999px;
+      background: #f2c94c;
+    }
+
+    .weather-chart {
+      margin-top: 14px;
+      position: relative;
+      height: 110px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .weather-chart svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .weather-chart-labels {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      align-items: start;
+      pointer-events: none;
+      padding: 8px 4px 0;
+      color: rgba(255,255,255,0.72);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .weather-chart-labels span {
+      text-align: center;
+    }
+
+    .forecast-icon {
+      margin: 10px 0 8px;
+      font-size: 31px;
+      line-height: 1;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2));
+    }
+
+    .forecast-card {
+      cursor: pointer;
+      transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+    }
+
+    .forecast-card:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.1) !important;
+    }
+
+    .forecast-card.active {
+      background: rgba(255,255,255,0.14) !important;
+      border-color: rgba(242,201,76,0.48) !important;
+      box-shadow: inset 0 0 0 1px rgba(242,201,76,0.16);
+    }
+
+    .forecast-detail {
+      margin-top: 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .forecast-detail-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    .forecast-detail-meta {
+      margin-top: 6px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.76);
+      line-height: 1.55;
+    }
+
+    .forecast-detail-stats {
+      display: grid;
+      gap: 8px;
+    }
+
+    .forecast-detail-stat {
+      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 10px 12px;
+    }
+
+    .forecast-detail-stat .k {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.62);
+      font-weight: 700;
+    }
+
+    .forecast-detail-stat .v {
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .risk-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .risk-card {
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .risk-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.62);
+      font-weight: 700;
+    }
+
+    .risk-value {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .weather-value { margin-top: 6px; font-size: 24px; font-weight: 700; letter-spacing: -0.03em; }
+    .advisory-main {
+      padding: 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #166534, #1f8a4c);
+      border: 1px solid rgba(31, 138, 76, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .advisory-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .advisory-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .advisory-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.72);
+    }
+
+    .advisory-summary {
+      margin-top: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #ffffff;
+    }
+
+    .label-with-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .label-icon {
+      font-size: 13px;
+      line-height: 1;
+      opacity: 0.92;
+    }
+
+    .voice-pill {
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: #ffffff;
+      color: var(--leaf);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .support-pill {
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: rgba(31,138,76,0.12);
+      color: var(--leaf);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(31,138,76,0.18);
+    }
+
+    .insight-card {
+      border-radius: 18px;
+      border: 1px solid rgba(28, 45, 180, 0.12);
+      background: #fff;
+      padding: 13px;
+      box-shadow: 0 10px 24px rgba(16, 24, 92, 0.06);
+    }
+
+    .insight-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .insight-value {
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .alert-row {
+      display: grid;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .score { margin-top: 8px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.8); }
+    .alert { padding: 12px; border-radius: 16px; font-size: 13px; font-weight: 600; border: 1px solid transparent; line-height: 1.5; }
+    .danger { background: #fff7f7; color: #c53f3f; border-color: rgba(214,69,69,0.2); }
+    .warning { background: #f2fbf5; color: #1f8a4c; border-color: rgba(31,138,76,0.18); }
+    .success { background: #f5fff9; color: #16734e; border-color: rgba(24,155,103,0.18); }
+
+    .scheme-card {
+      border-radius: 20px;
+      background: white;
+      border: 1px solid rgba(28, 45, 180, 0.12);
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(16, 24, 92, 0.06);
+    }
+
+    .scheme-title { font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+    .scheme-sub { font-size: 12px; color: var(--muted); line-height: 1.55; }
+    .scheme-badge { font-size: 11px; font-weight: 700; color: var(--leaf); }
+    .scheme-action {
+      margin-top: 2px;
+      background: var(--leaf);
+      color: #fff;
+      width: 100%;
+    }
+    .scheme-action:hover { background: var(--leaf-dark); }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px 12px;
+    }
+
+    .tools-feature {
+      margin-bottom: 18px;
+      border-radius: 24px;
+      padding: 18px;
+      background: linear-gradient(180deg, #ecfbff 0%, #effaf4 100%);
+      border: 1px solid rgba(31,138,76,0.12);
+      box-shadow: 0 14px 28px rgba(16, 74, 40, 0.08);
+    }
+
+    .tools-flow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .tools-step {
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .tools-step-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: white;
+      border: 1px solid rgba(31,138,76,0.14);
+      box-shadow: 0 10px 22px rgba(16, 74, 40, 0.08);
+      font-size: 28px;
+    }
+
+    .tools-step-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .tools-arrow {
+      justify-self: center;
+      color: rgba(31,138,76,0.48);
+      font-size: 26px;
+    }
+
+    .tools-primary {
+      width: 100%;
+      border-radius: 999px;
+      padding: 14px 18px;
+      background: var(--leaf);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .tool-card {
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      text-align: center;
+      padding: 6px 4px;
+    }
+
+    .tool-badge {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 25%, #ffffff, #f6fbf7 58%, #edf7ef 100%);
+      border: 1px solid rgba(31,138,76,0.12);
+      box-shadow: 0 12px 26px rgba(16, 74, 40, 0.12);
+      font-size: 34px;
+    }
+
+    .tool-name {
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: 500;
+      color: var(--text);
+      max-width: 130px;
+    }
+
+    .footer-band {
+      margin-top: 14px;
+      border-radius: 24px;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(104, 131, 255, 0.22), transparent 22%),
+        linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.9fr;
+      gap: 14px;
+    }
+
+    .footer-panel {
+      border-radius: 18px;
+      padding: 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-kicker {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.65);
+      font-weight: 700;
+    }
+
+    .footer-title {
+      margin-top: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-copy {
+      margin-top: 8px;
+      color: rgba(255,255,255,0.78);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .contact-band {
+      border-radius: 24px;
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(244, 251, 246, 0.98));
+      border: 1px solid rgba(31,138,76,0.12);
+      box-shadow: 0 16px 32px rgba(16, 74, 40, 0.08);
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-copy {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .contact-card {
+      border-radius: 18px;
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(31,138,76,0.1);
+      display: grid;
+      gap: 6px;
+    }
+
+    .contact-role {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .contact-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .contact-phone {
+      font-size: 14px;
+      color: var(--leaf);
+      font-weight: 600;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .footer-chip {
+      border-radius: 999px;
+      padding: 9px 12px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .footer-metric {
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-metric-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .footer-metric-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+
+    .footer-metric-bar span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8ea4ff, #ffffff);
+    }
+    .message { display: none; border-radius: 20px; padding: 14px 16px; font-weight: 700; }
+    .message.show { display: block; }
+    .message.error { background: rgba(201,91,91,0.1); color: #9e3636; }
+    .message.info { background: rgba(214,140,31,0.12); color: #80540f; }
+
+    .sheti-widget {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      display: grid;
+      gap: 10px;
+      justify-items: end;
+    }
+
+    .sheti-greeting {
+      max-width: 240px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 2px solid var(--leaf);
+      color: var(--leaf);
+      box-shadow: 0 16px 38px rgba(11, 20, 97, 0.22);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .sheti-trigger {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      padding: 0;
+      background: radial-gradient(circle at 30% 25%, #ffe4d6, #ffd4b6 52%, #ffb27d 100%);
+      border: 4px solid var(--leaf);
+      box-shadow: 0 18px 44px rgba(11, 20, 97, 0.24);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .sheti-avatar {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 68% 76%, rgba(95, 177, 97, 0.2), transparent 20%),
+        radial-gradient(circle at 22% 74%, rgba(95, 177, 97, 0.2), transparent 18%);
+      color: #14305a;
+      font-size: 42px;
+    }
+
+    .sheti-panel {
+      width: min(340px, calc(100vw - 24px));
+      display: none;
+      grid-template-rows: auto 1fr auto;
+      background: rgba(255,255,255,0.98);
+      border: 1px solid rgba(28, 45, 180, 0.12);
+      border-radius: 24px;
+      box-shadow: 0 26px 54px rgba(11, 20, 97, 0.26);
+      overflow: hidden;
+    }
+
+    .sheti-panel.open { display: grid; }
+
+    .sheti-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #166534, #1f8a4c);
+      color: #fff;
+    }
+
+    .sheti-head-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .sheti-head-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .sheti-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sheti-subtitle {
+      font-size: 11px;
+      color: rgba(255,255,255,0.76);
+      margin-top: 2px;
+    }
+
+    .sheti-close {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 12px;
+    }
+
+    .sheti-messages {
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      background: linear-gradient(180deg, #f9fbff, #ffffff);
+      max-height: 340px;
+      overflow: auto;
+    }
+
+    .sheti-msg {
+      max-width: 86%;
+      padding: 10px 12px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.55;
+      box-shadow: 0 8px 18px rgba(18, 26, 92, 0.06);
+    }
+
+    .sheti-msg.bot {
+      justify-self: start;
+      background: #eef2ff;
+      color: #23325f;
+      border-top-left-radius: 6px;
+    }
+
+    .sheti-msg.user {
+      justify-self: end;
+      background: #fff1e8;
+      color: #8b3e0c;
+      border-top-right-radius: 6px;
+    }
+
+    .sheti-input-wrap {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid rgba(28, 45, 180, 0.08);
+      background: #fff;
+    }
+
+    .sheti-input {
+      width: 100%;
+      border: 1px solid rgba(28, 45, 180, 0.12);
+      border-radius: 14px;
+      background: #fff;
+      padding: 11px 12px;
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .sheti-send {
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--leaf);
+      color: #fff;
+    }
+
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+      .col-4, .col-5, .col-3, .col-6, .col-8, .col-12 { grid-column: auto; }
+      .lang-toggle { justify-self: start; }
+      h1 { font-size: clamp(26px, 6vw, 38px); line-height: 1.14; }
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 12px; }
+      .forecast-grid, .weather-strip, .mini-grid, .scheme-list.horizontal, .advisory-grid { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: clamp(24px, 8vw, 34px); line-height: 1.16; }
+      body.lang-mr .hero { grid-template-columns: 1fr; }
+      body.lang-mr h1 { font-size: clamp(22px, 8.4vw, 30px); line-height: 1.22; }
+      body.lang-mr #appSubtitle,
+      body.lang-mr .eyebrow { max-width: 100%; }
+      .weather-console-top,
+      .risk-strip { grid-template-columns: 1fr; }
+      .weather-side { justify-items: start; text-align: left; }
+      .forecast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .forecast-detail { grid-template-columns: 1fr; }
+      .profile-row { grid-template-columns: 1fr; }
+      .profile-side .mini-grid,
+      .profile-edit-grid { grid-template-columns: 1fr 1fr; }
+      .tools-flow { grid-template-columns: 1fr; }
+      .tools-arrow { display: none; }
+      .tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .square-panel { aspect-ratio: auto; }
+      .footer-band { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .forecast-grid, .weather-strip, .mini-grid, .scheme-list.horizontal, .advisory-grid { grid-template-columns: 1fr; }
+      .profile-side .mini-grid,
+      .profile-edit-grid { grid-template-columns: 1fr; }
+      .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .card { padding: 16px; }
+      .advisory-top { flex-direction: column; align-items: stretch; }
+      .advisory-actions { width: 100%; }
+      .voice-pill, .support-pill { width: 100%; }
+      .sheti-widget { right: 12px; bottom: 12px; }
+      .sheti-trigger { width: 78px; height: 78px; }
+      .sheti-greeting { max-width: 210px; font-size: 14px; }
+      h1 { font-size: clamp(22px, 9vw, 30px); line-height: 1.18; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="card hero">
+      <div style="position:relative;z-index:1">
+        <div class="eyebrow" id="heroTag"></div>
+        <h1 id="appTitle"></h1>
+        <p id="appSubtitle" style="display:none"></p>
+      </div>
+      <div class="status-box">
+        <div class="status-label" id="farmStatusLabel"></div>
+        <div style="font-size:16px;font-weight:800" id="syncStatus"></div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.62)" id="syncTime"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="mr">मराठी</button>
+      </div>
+    </section>
+
+    <div id="errorMessage" class="message error"></div>
+
+    <section class="grid" id="dashboard"></section>
+  </div>
+
+  <div class="sheti-widget">
+    <div class="sheti-greeting" id="shetiGreeting">Hi 👋, I’m Sheti</div>
+    <button class="sheti-trigger" id="shetiToggle" aria-label="Open Sheti chatbot">
+      <div class="sheti-avatar">👩🏻‍🌾</div>
+    </button>
+    <section class="sheti-panel" id="shetiPanel">
+      <div class="sheti-head">
+        <div class="sheti-head-main">
+          <div class="sheti-head-badge">🌾</div>
+          <div>
+            <div class="sheti-title">Sheti</div>
+            <div class="sheti-subtitle" id="shetiSubtitle">AI farm companion</div>
+          </div>
+        </div>
+        <button class="sheti-close" id="shetiClose">Close</button>
+      </div>
+      <div class="sheti-messages" id="shetiMessages"></div>
+      <div class="sheti-input-wrap">
+        <input class="sheti-input" id="shetiInput" placeholder="Ask about crop, weather, pest, irrigation..." />
+        <button class="sheti-send" id="shetiSend">Send</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        heroTag: "Personalized farm advisory from your Sheti Mitra Card",
+        appTitle: "Sheti Mitra Advisory Dashboard",
+        appSubtitle: "Scan the QR on the farmer card or enter a Farmer ID to load profile, crop intelligence, weather insight, advisory, mandi pricing, and schemes in a single dashboard.",
+        farmStatus: "Farm Status",
+        online: "Local dashboard ready",
+        syncPrefix: "Last update:",
+        notFound: "Farmer not found. Please check the ID on the card.",
+        profile: "Farmer Profile",
+        cropInfo: "Crop Information",
+        weather: "Weather Insights",
+        advisory: "Personal Advisory",
+        market: "Market Intelligence",
+        schemes: "Government Schemes",
+        farmerId: "Farmer ID",
+        village: "Village",
+        district: "District",
+        region: "Region",
+        landSize: "Land Size",
+        soilType: "Soil Type",
+        irrigationSource: "Irrigation Source",
+        currentCrops: "Current Crops",
+        sowingDate: "Sowing Date",
+        cropStage: "Crop Stage",
+        expectedHarvest: "Expected Harvest",
+        currentWeather: "Current Weather",
+        humidity: "Humidity",
+        rainfallPrediction: "Rainfall Prediction",
+        irrigation: "Irrigation Advice",
+        fertilizer: "Fertilizer Schedule",
+        pest: "Pest & Disease Alert",
+        preventive: "Preventive Action",
+        recommendation: "Recommendation",
+        confidence: "Advisory Confidence",
+        marketPrice: "Current Mandi Price",
+        trend: "Price Trend",
+        bestSell: "Best Time To Sell",
+        subsidy: "Subsidy",
+        apply: "Quick Apply",
+        acres: "acres",
+        trendUp: "Up",
+        trendDown: "Down",
+        trendSteady: "Steady",
+        offlineMessage: "Offline cached dashboard available in this file via browser storage.",
+        playVoice: "Play Voice",
+        stopVoice: "Stop Voice",
+        contactSupport: "Contact Support",
+        supportMessage: "Support: Sheti Mitra Helpline 1800-120-4040",
+        shetiGreeting: "Hi 👋, I’m Sheti",
+        shetiSubtitle: "AI farm companion",
+        shetiPlaceholder: "Ask about crop, weather, pest, irrigation...",
+        shetiSend: "Send",
+        shetiClose: "Close",
+        shetiWelcome: "Namaste. I’m Sheti. Ask me about weather, crop stage, irrigation, pest risk, or schemes.",
+        shetiFallback: "I can help with crop, weather, irrigation, pest alerts, market timing, and schemes. Try asking: What should I do today?",
+        shetiSearching: "Searching the web for you...",
+        shetiWebPrefix: "From web:",
+        shetiNoWeb: "I couldn’t find a strong web answer just now. Try asking in a shorter way."
+      },
+      mr: {
+        heroTag: "तुमच्या शेती मित्र कार्डवरून वैयक्तिक शेती मार्गदर्शन",
+        appTitle: "शेती मित्र सल्ला डॅशबोर्ड",
+        appSubtitle: "शेतकरी कार्डवरील QR वापरा किंवा Farmer ID टाका आणि प्रोफाइल, पीक माहिती, हवामान, सल्ला, मंडी भाव व योजना एका डॅशबोर्डवर पाहा.",
+        farmStatus: "शेत स्थिती",
+        online: "स्थानिक डॅशबोर्ड तयार आहे",
+        syncPrefix: "शेवटचे अद्यतन:",
+        notFound: "शेतकरी सापडला नाही. कृपया कार्डवरील आयडी तपासा.",
+        profile: "शेतकरी प्रोफाइल",
+        cropInfo: "पीक माहिती",
+        weather: "हवामान माहिती",
+        advisory: "वैयक्तिक सल्ला",
+        market: "बाजार माहिती",
+        schemes: "शासकीय योजना",
+        farmerId: "शेतकरी आयडी",
+        village: "गाव",
+        district: "जिल्हा",
+        region: "विभाग",
+        landSize: "जमीन क्षेत्र",
+        soilType: "मातीचा प्रकार",
+        irrigationSource: "सिंचन स्रोत",
+        currentCrops: "सध्याची पिके",
+        sowingDate: "पेरणी दिनांक",
+        cropStage: "पीक अवस्था",
+        expectedHarvest: "अपेक्षित कापणी",
+        currentWeather: "सध्याचे हवामान",
+        humidity: "आर्द्रता",
+        rainfallPrediction: "पावसाचा अंदाज",
+        irrigation: "पाणी व्यवस्थापन",
+        fertilizer: "खत वेळापत्रक",
+        pest: "किड व रोग इशारा",
+        preventive: "प्रतिबंधक उपाय",
+        recommendation: "शिफारस",
+        confidence: "सल्ला विश्वास पातळी",
+        marketPrice: "सध्याचा मंडी भाव",
+        trend: "भाव कल",
+        bestSell: "विक्रीस योग्य वेळ",
+        subsidy: "अनुदान",
+        apply: "त्वरित अर्ज",
+        acres: "एकर",
+        trendUp: "वाढ",
+        trendDown: "घट",
+        trendSteady: "स्थिर",
+        offlineMessage: "या फाइलमध्ये ब्राउझर स्टोरेजद्वारे ऑफलाइन कॅश डॅशबोर्ड उपलब्ध आहे.",
+        playVoice: "आवाज वाचा",
+        stopVoice: "थांबवा",
+        contactSupport: "सपोर्टला संपर्क करा",
+        supportMessage: "सपोर्ट: शेती मित्र हेल्पलाइन 1800-120-4040",
+        shetiGreeting: "Hi 👋, मी Sheti",
+        shetiSubtitle: "AI शेती सहायक",
+        shetiPlaceholder: "पीक, हवामान, किड, सिंचन विचारा...",
+        shetiSend: "पाठवा",
+        shetiClose: "बंद",
+        shetiWelcome: "नमस्कार. मी Sheti आहे. हवामान, पीक अवस्था, सिंचन, किड धोका किंवा योजना याबद्दल विचारा.",
+        shetiFallback: "मी पीक, हवामान, सिंचन, किड इशारा, बाजार वेळ आणि योजना याबद्दल मदत करू शकते. असे विचारा: आज काय करावे?",
+        shetiSearching: "मी वेबवर शोधत आहे...",
+        shetiWebPrefix: "वेबवरून:",
+        shetiNoWeb: "आत्ता स्पष्ट वेब उत्तर मिळाले नाही. कृपया प्रश्न थोडक्यात विचारा."
+      }
+    };
+
+    let farmers = [
+      {
+        farmerId: "AS-1234-5678",
+        name: "Ram Shinde",
+        nameMr: "राम शिंदे",
+        village: "Bijapur",
+        villageMr: "बिजापूर",
+        district: "Pune",
+        districtMr: "पुणे",
+        region: "North Maharashtra",
+        regionMr: "उत्तर महाराष्ट्र",
+        landSize: 2.5,
+        soilType: "Black Soil",
+        soilTypeMr: "काळी माती",
+        irrigationSource: "Drip irrigation",
+        irrigationSourceMr: "ठिबक सिंचन",
+        crop: {
+          name: "Cotton",
+          nameMr: "कापूस",
+          sowingDate: "2026-06-15",
+          stage: "Mid Season",
+          stageMr: "मध्यम अवस्था",
+          expectedHarvestWindow: "October 2026",
+          expectedHarvestWindowMr: "ऑक्टोबर २०२६"
+        }
+      },
+      {
+        farmerId: "FARM67890",
+        name: "Sunita Jagtap",
+        nameMr: "सुनीता जगताप",
+        village: "Karad",
+        villageMr: "कराड",
+        district: "Satara",
+        districtMr: "सातारा",
+        region: "Western Maharashtra",
+        regionMr: "पश्चिम महाराष्ट्र",
+        landSize: 4.2,
+        soilType: "Red Loamy Soil",
+        soilTypeMr: "लाल गाळमाती",
+        irrigationSource: "Canal and borewell",
+        irrigationSourceMr: "कालवा आणि विहीर",
+        crop: {
+          name: "Wheat",
+          nameMr: "गहू",
+          sowingDate: "2026-11-02",
+          stage: "Early Growth",
+          stageMr: "प्रारंभिक वाढ",
+          expectedHarvestWindow: "March 2027",
+          expectedHarvestWindowMr: "मार्च २०२७"
+        }
+      },
+      {
+        farmerId: "FARM24680",
+        name: "Vijay Shinde",
+        nameMr: "विजय शिंदे",
+        village: "Baramati",
+        villageMr: "बारामती",
+        district: "Pune",
+        districtMr: "पुणे",
+        region: "Central Maharashtra",
+        regionMr: "मध्य महाराष्ट्र",
+        landSize: 3.1,
+        soilType: "Medium Black Soil",
+        soilTypeMr: "मध्यम काळी माती",
+        irrigationSource: "Farm pond and drip",
+        irrigationSourceMr: "शेततळे आणि ठिबक",
+        crop: {
+          name: "Soybean",
+          nameMr: "सोयाबीन",
+          sowingDate: "2026-06-28",
+          stage: "Harvest Ready",
+          stageMr: "कापणीस तयार",
+          expectedHarvestWindow: "Late September 2026",
+          expectedHarvestWindowMr: "सप्टेंबर २०२६ अखेर"
+        }
+      }
+    ];
+
+    const weatherProfiles = {
+      "North Maharashtra": {
+        current: { temperatureC: 30, humidity: 68, condition: "Cloudy with humid breeze", conditionMr: "ढगाळ आणि दमट वारा" },
+        rainfallBand: "Heavy rain likely",
+        rainfallBandMr: "जोरदार पावसाची शक्यता",
+        forecast: [
+          ["Mon", "सोम", 29, "Cloudy", "ढगाळ", 74],
+          ["Tue", "मंगळ", 31, "Rain Showers", "पावसाच्या सरी", 84],
+          ["Wed", "बुध", 30, "Thunder Risk", "मेघगर्जना", 88],
+          ["Thu", "गुरु", 29, "Heavy Rain", "जोरदार पाऊस", 91],
+          ["Fri", "शुक्र", 28, "Cloudy", "ढगाळ", 65],
+          ["Sat", "शनि", 30, "Sunny Breaks", "ऊन व ढग", 40],
+          ["Sun", "रवि", 31, "Partly Cloudy", "अंशतः ढगाळ", 35]
+        ],
+        alerts: [
+          { type: "danger", message: "Heavy rain expected in the next 48 hours. Avoid over-irrigation.", messageMr: "पुढील ४८ तासांत जोरदार पावसाची शक्यता. अतिरिक्त सिंचन टाळा." },
+          { type: "warning", message: "High humidity may increase bollworm and fungal risk.", messageMr: "जास्त आर्द्रतेमुळे बोंडअळी व बुरशीचा धोका वाढू शकतो." }
+        ]
+      },
+      "Western Maharashtra": {
+        current: { temperatureC: 24, humidity: 58, condition: "Mild morning with clear sky", conditionMr: "स्वच्छ आकाशासह सौम्य सकाळ" },
+        rainfallBand: "Moderate rainfall outlook",
+        rainfallBandMr: "मध्यम पावसाचा अंदाज",
+        forecast: [
+          ["Mon", "सोम", 24, "Sunny", "ऊन", 12],
+          ["Tue", "मंगळ", 25, "Clear", "स्वच्छ", 8],
+          ["Wed", "बुध", 26, "Partly Cloudy", "अंशतः ढगाळ", 18],
+          ["Thu", "गुरु", 25, "Cloudy", "ढगाळ", 25],
+          ["Fri", "शुक्र", 24, "Light Rain", "हलका पाऊस", 42],
+          ["Sat", "शनि", 23, "Cloudy", "ढगाळ", 37],
+          ["Sun", "रवि", 24, "Sunny", "ऊन", 15]
+        ],
+        alerts: [
+          { type: "success", message: "Suitable weather for fertilizer top-dressing this week.", messageMr: "या आठवड्यात खताची वरखत देण्यासाठी हवामान अनुकूल आहे." }
+        ]
+      },
+      "Central Maharashtra": {
+        current: { temperatureC: 27, humidity: 51, condition: "Dry afternoon, light breeze", conditionMr: "कोरडे दुपार, हलकी हवा" },
+        rainfallBand: "Low rainfall risk",
+        rainfallBandMr: "कमी पावसाचा धोका",
+        forecast: [
+          ["Mon", "सोम", 27, "Sunny", "ऊन", 10],
+          ["Tue", "मंगळ", 28, "Dry", "कोरडे", 8],
+          ["Wed", "बुध", 28, "Sunny", "ऊन", 6],
+          ["Thu", "गुरु", 29, "Warm", "उष्ण", 5],
+          ["Fri", "शुक्र", 30, "Dry", "कोरडे", 7],
+          ["Sat", "शनि", 29, "Partly Cloudy", "अंशतः ढगाळ", 15],
+          ["Sun", "रवि", 28, "Cloudy", "ढगाळ", 18]
+        ],
+        alerts: [
+          { type: "warning", message: "Moisture stress likely. Plan protective irrigation within 2 days.", messageMr: "आर्द्रतेचा ताण संभवतो. २ दिवसांत संरक्षक सिंचनाचे नियोजन करा." }
+        ]
+      }
+    };
+
+    const marketProfiles = {
+      Cotton: {
+        pricePerQuintal: 7420,
+        trend: "up",
+        bestTimeToSell: "Hold for 5-7 days if storage is safe; demand is improving.",
+        bestTimeToSellMr: "साठवण सुरक्षित असल्यास ५-७ दिवस थांबा; मागणी वाढत आहे.",
+        insight: "Nearby mandi arrivals are moderate and premium grade lots are fetching better prices.",
+        insightMr: "जवळच्या मंड्यांमध्ये आवक मध्यम आहे आणि चांगल्या दर्जाच्या मालाला जास्त भाव मिळत आहे."
+      },
+      Wheat: {
+        pricePerQuintal: 2680,
+        trend: "steady",
+        bestTimeToSell: "Sell in staggered lots over the next 2 weeks.",
+        bestTimeToSellMr: "पुढील २ आठवड्यांत टप्प्याटप्प्याने विक्री करा.",
+        insight: "Stable procurement demand with limited price movement expected.",
+        insightMr: "खरेदी मागणी स्थिर असून भावात मर्यादित बदल अपेक्षित आहेत."
+      },
+      Soybean: {
+        pricePerQuintal: 5015,
+        trend: "down",
+        bestTimeToSell: "Sell quickly after sorting and drying to avoid further softening.",
+        bestTimeToSellMr: "वर्गीकरण व वाळवण केल्यानंतर लवकर विक्री करा; भाव आणखी मऊ होऊ शकतो.",
+        insight: "Fresh arrivals are increasing, putting pressure on open market rates.",
+        insightMr: "ताजी आवक वाढत असल्यामुळे खुल्या बाजारातील दरांवर दबाव आहे."
+      }
+    };
+
+    const schemes = [
+      {
+        id: "pm-kisan",
+        name: "PM-KISAN Income Support",
+        nameMr: "पीएम-किसान उत्पन्न सहाय्य",
+        description: "Direct income support for eligible small and marginal farmers.",
+        descriptionMr: "पात्र लहान आणि अल्पभूधारक शेतकऱ्यांसाठी थेट आर्थिक सहाय्य.",
+        subsidy: "Rs. 6,000 annually",
+        subsidyMr: "दरवर्षी रु. ६,०००"
+      },
+      {
+        id: "drip-irrigation",
+        name: "Micro Irrigation Subsidy",
+        nameMr: "सूक्ष्म सिंचन अनुदान",
+        description: "Subsidy support for drip and sprinkler irrigation systems.",
+        descriptionMr: "ठिबक आणि तुषार सिंचनासाठी अनुदान सहाय्य.",
+        subsidy: "Up to 55% capital subsidy",
+        subsidyMr: "५५% पर्यंत भांडवली अनुदान"
+      },
+      {
+        id: "soil-health",
+        name: "Soil Health Card Support",
+        nameMr: "मृदा आरोग्य पत्रिका सहाय्य",
+        description: "Testing and nutrient management support for better soil planning.",
+        descriptionMr: "माती परीक्षण व पोषणद्रव्य व्यवस्थापनासाठी सहाय्य.",
+        subsidy: "Free testing and recommendations",
+        subsidyMr: "मोफत परीक्षण आणि शिफारसी"
+      }
+    ];
+
+    const toolsCatalog = [
+      { icon: "🌿", label: "Crop Advisory", labelMr: "पीक सल्ला" },
+      { icon: "⚙️", label: "S.O.P.", labelMr: "एस.ओ.पी." },
+      { icon: "🟫", label: "Soil Health Card", labelMr: "मृदा आरोग्य पत्रिका" },
+      { icon: "🧮", label: "Fertilizer Calculator", labelMr: "खत गणक" },
+      { icon: "🌦️", label: "Climate Resilient Technology", labelMr: "हवामान सहनशील तंत्रज्ञान" },
+      { icon: "🐞", label: "Pest and Diseases", labelMr: "किड व रोग" },
+      { icon: "📦", label: "Market Price", labelMr: "बाजार भाव" },
+      { icon: "💸", label: "D.B.T.", labelMr: "डी.बी.टी." },
+      { icon: "🏬", label: "Warehouse", labelMr: "गोदाम" },
+      { icon: "📖", label: "Mahapashudhan Varta", labelMr: "महापशुधन वार्ता" },
+      { icon: "🧾", label: "Cost Calculator", labelMr: "खर्च गणक" }
+    ];
+
+    const state = {
+      lang: "en",
+      farmerId: new URLSearchParams(location.search).get("farmerId") || "AS-1234-5678",
+      speaking: false,
+      shetiOpen: false,
+      shetiMessages: [],
+      shetiSearchInFlight: false,
+      speechVoices: [],
+      selectedForecastIndex: 0,
+      editingFarmDetails: false
+    };
+
+    const els = {
+      heroTag: document.getElementById("heroTag"),
+      appTitle: document.getElementById("appTitle"),
+      appSubtitle: document.getElementById("appSubtitle"),
+      farmStatusLabel: document.getElementById("farmStatusLabel"),
+      syncStatus: document.getElementById("syncStatus"),
+      syncTime: document.getElementById("syncTime"),
+      dashboard: document.getElementById("dashboard"),
+      errorMessage: document.getElementById("errorMessage"),
+      shetiGreeting: document.getElementById("shetiGreeting"),
+      shetiSubtitle: document.getElementById("shetiSubtitle"),
+      shetiPanel: document.getElementById("shetiPanel"),
+      shetiMessages: document.getElementById("shetiMessages"),
+      shetiInput: document.getElementById("shetiInput"),
+      shetiSend: document.getElementById("shetiSend"),
+      shetiClose: document.getElementById("shetiClose"),
+      shetiToggle: document.getElementById("shetiToggle")
+    };
+
+    function t(key) {
+      return translations[state.lang][key];
+    }
+
+    function formatDate(value) {
+      const locale = state.lang === "mr" ? "mr-IN" : "en-IN";
+      return new Date(value).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    function trendLabel(value) {
+      if (value === "up") return t("trendUp");
+      if (value === "down") return t("trendDown");
+      return t("trendSteady");
+    }
+
+    function advisoryEngine(farmer, weather) {
+      const crop = farmer.crop.name.toLowerCase();
+      const stage = farmer.crop.stage.toLowerCase();
+      const rainfall = weather.rainfallBand.toLowerCase();
+
+      if (crop === "cotton" && rainfall.includes("heavy")) {
+        return {
+          summary: "Heavy rainfall risk around standing cotton. Focus on drainage and pest scouting.",
+          summaryMr: "उभ्या कापसात जोरदार पावसाचा धोका आहे. निचरा आणि किड तपासणीवर भर द्या.",
+          irrigation: "Skip the next irrigation cycle and keep field channels open.",
+          irrigationMr: "पुढील सिंचन फेरी टाळा आणि शेतातील निचरा वाहिन्या खुल्या ठेवा.",
+          fertilizer: "Avoid urea application before heavy rain. Resume only after field drainage stabilizes.",
+          fertilizerMr: "जोरदार पावसापूर्वी युरिया देऊ नका. शेतातील निचरा स्थिर झाल्यावरच पुन्हा द्या.",
+          pestAlert: "Bollworm and leaf spot risk is elevated under humid conditions.",
+          pestAlertMr: "आर्द्र हवामानात बोंडअळी व पानावरील रोगांचा धोका वाढलेला आहे.",
+          preventiveAction: "Scout 20 plants per acre and use pheromone traps with need-based spray.",
+          preventiveActionMr: "प्रति एकर २० झाडांची पाहणी करा आणि फेरोमोन ट्रॅपसह गरजेनुसार फवारणी करा.",
+          confidenceScore: 92
+        };
+      }
+
+      if (crop === "wheat" && stage.includes("early")) {
+        return {
+          summary: "Early-stage wheat needs balanced nutrition and careful first irrigation planning.",
+          summaryMr: "प्रारंभिक अवस्थेतील गव्हाला संतुलित पोषण व पहिल्या सिंचनाचे नियोजन आवश्यक आहे.",
+          irrigation: "Give light irrigation only if topsoil moisture drops; avoid water stagnation.",
+          irrigationMr: "वरच्या मातीतील आर्द्रता कमी झाल्यास हलके सिंचन द्या; पाणी साचू देऊ नका.",
+          fertilizer: "Apply recommended nitrogen top-dressing in split doses within this week.",
+          fertilizerMr: "या आठवड्यात शिफारशीनुसार नत्र वरखत विभागून द्या.",
+          pestAlert: "Watch for aphids near field edges and lush patches.",
+          pestAlertMr: "शेतीच्या कडेला आणि दाट भागात मावा किडीवर लक्ष ठेवा.",
+          preventiveAction: "Maintain uniform spacing and remove weed competition early.",
+          preventiveActionMr: "समान अंतर ठेवा आणि तण नियंत्रण लवकर करा.",
+          confidenceScore: 88
+        };
+      }
+
+      if (crop === "soybean" && rainfall.includes("low")) {
+        return {
+          summary: "Dry spell risk during soybean maturity. Protect pods from moisture stress.",
+          summaryMr: "सोयाबीन परिपक्वतेदरम्यान कोरड्या हवामानाचा धोका. शेंगा आर्द्रतेच्या ताणापासून वाचवा.",
+          irrigation: "Plan one protective irrigation if soil moisture is visibly falling.",
+          irrigationMr: "मातीतील आर्द्रता कमी होत असल्यास एक संरक्षक सिंचन द्या.",
+          fertilizer: "Avoid heavy nutrient application at this stage; focus on moisture conservation.",
+          fertilizerMr: "या अवस्थेत जड खत देणे टाळा; आर्द्रता संवर्धनावर भर द्या.",
+          pestAlert: "Monitor for pod borer and sucking pest activity in dry weather.",
+          pestAlertMr: "कोरड्या हवामानात शेंगकिड व शोषक किडींवर लक्ष ठेवा.",
+          preventiveAction: "Use mulch residue and schedule harvest as soon as pods are ready.",
+          preventiveActionMr: "आच्छादन अवशेष वापरा आणि शेंगा तयार होताच कापणीचे नियोजन करा.",
+          confidenceScore: 84
+        };
+      }
+
+      return {
+        summary: `Advisory generated for ${farmer.crop.name} in ${farmer.region} considering ${farmer.soilType}.`,
+        summaryMr: `${farmer.regionMr} विभागातील ${farmer.crop.nameMr} साठी ${farmer.soilTypeMr} लक्षात घेऊन सल्ला तयार केला आहे.`,
+        irrigation: "Maintain soil moisture checks and irrigate based on field condition.",
+        irrigationMr: "शेतीतील परिस्थितीनुसार आर्द्रता तपासून सिंचन करा.",
+        fertilizer: "Follow soil-test based fertilizer application in split doses.",
+        fertilizerMr: "माती परीक्षणावर आधारित खत विभागून द्या.",
+        pestAlert: "Continue weekly scouting for crop-specific pest pressure.",
+        pestAlertMr: "पीकनिहाय किडींसाठी आठवड्याला पाहणी सुरू ठेवा.",
+        preventiveAction: "Keep records of rainfall, spray, and nutrient application.",
+        preventiveActionMr: "पाऊस, फवारणी आणि खत देण्याची नोंद ठेवा.",
+        confidenceScore: 76
+      };
+    }
+
+    function getFarmer(farmerId) {
+      return farmers.find((item) => item.farmerId === farmerId) || null;
+    }
+
+    function saveFarmers() {
+      localStorage.setItem("sheti-mitra-farmers", JSON.stringify(farmers));
+    }
+
+    function restoreFarmers() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("sheti-mitra-farmers"));
+        if (Array.isArray(saved) && saved.length) {
+          farmers = saved;
+        }
+      } catch {}
+    }
+
+    function buildDashboardData(farmerId) {
+      const farmer = getFarmer(farmerId);
+      if (!farmer) return null;
+      const weather = weatherProfiles[farmer.region] || weatherProfiles["North Maharashtra"];
+      const market = marketProfiles[farmer.crop.name] || marketProfiles.Cotton;
+      const advisory = advisoryEngine(farmer, weather);
+      return { farmer, weather, market, advisory, schemes, generatedAt: new Date().toISOString() };
+    }
+
+    function saveCache(data) {
+      localStorage.setItem("sheti-mitra-standalone-cache", JSON.stringify(data));
+    }
+
+    function loadCache() {
+      try {
+        return JSON.parse(localStorage.getItem("sheti-mitra-standalone-cache"));
+      } catch {
+        return null;
+      }
+    }
+
+    function renderStaticText() {
+      document.documentElement.lang = state.lang === "mr" ? "mr" : "en";
+      document.body.classList.toggle("lang-mr", state.lang === "mr");
+      els.heroTag.textContent = t("heroTag");
+      els.appTitle.textContent = t("appTitle");
+      els.appSubtitle.textContent = "";
+      els.farmStatusLabel.textContent = t("farmStatus");
+      els.syncStatus.textContent = t("online");
+      els.shetiGreeting.textContent = t("shetiGreeting");
+      els.shetiSubtitle.textContent = t("shetiSubtitle");
+      els.shetiInput.placeholder = t("shetiPlaceholder");
+      els.shetiSend.textContent = t("shetiSend");
+      els.shetiClose.textContent = t("shetiClose");
+      els.shetiPanel.classList.toggle("open", state.shetiOpen);
+
+      document.querySelectorAll(".lang-btn").forEach((button) => {
+        button.classList.toggle("active", button.dataset.lang === state.lang);
+      });
+    }
+
+    function pushShetiMessage(role, text) {
+      state.shetiMessages.push({ role, text });
+    }
+
+    function buildShetiReply(message, data) {
+      const input = message.toLowerCase();
+      const advisory = data.advisory;
+      const farmer = data.farmer;
+      const weather = data.weather;
+      const market = data.market;
+
+      if (input.includes("weather") || input.includes("rain") || input.includes("हवामान") || input.includes("पाऊस")) {
+        return state.lang === "mr"
+          ? `आज ${weather.current.temperatureC}°C तापमान आणि ${weather.current.humidity}% आर्द्रता आहे. ${weather.rainfallBandMr}.`
+          : `Today is ${weather.current.temperatureC}°C with ${weather.current.humidity}% humidity. ${weather.rainfallBand}.`;
+      }
+
+      if (input.includes("irrig") || input.includes("water") || input.includes("सिंचन") || input.includes("पाणी")) {
+        return state.lang === "mr" ? advisory.irrigationMr : advisory.irrigation;
+      }
+
+      if (input.includes("pest") || input.includes("disease") || input.includes("किड") || input.includes("रोग")) {
+        return state.lang === "mr" ? advisory.pestAlertMr : advisory.pestAlert;
+      }
+
+      if (input.includes("soil") || input.includes("माती")) {
+        return state.lang === "mr"
+          ? `तुमच्या शेतातील मातीचा प्रकार ${farmer.soilTypeMr} आहे.`
+          : `Your farm soil type is ${farmer.soilType}.`;
+      }
+
+      if (input.includes("fert") || input.includes("खत")) {
+        return state.lang === "mr" ? advisory.fertilizerMr : advisory.fertilizer;
+      }
+
+      if (input.includes("market") || input.includes("sell") || input.includes("बाजार") || input.includes("विक्री")) {
+        return state.lang === "mr"
+          ? `${market.bestTimeToSellMr} सध्याचा भाव ₹${market.pricePerQuintal} प्रति क्विंटल आहे.`
+          : `${market.bestTimeToSell} Current mandi price is ₹${market.pricePerQuintal} per quintal.`;
+      }
+
+      if (input.includes("scheme") || input.includes("subsidy") || input.includes("योजना") || input.includes("अनुदान")) {
+        const first = data.schemes[0];
+        return state.lang === "mr"
+          ? `तुमच्यासाठी ${first.nameMr} आणि इतर योजना उपलब्ध आहेत. ${first.subsidyMr}.`
+          : `${first.name} and other schemes are available for you. ${first.subsidy}.`;
+      }
+
+      if (input.includes("today") || input.includes("what should i do") || input.includes("आज") || input.includes("काय करावे")) {
+        return state.lang === "mr"
+          ? `${farmer.nameMr} साठी आजचा मुख्य सल्ला: ${advisory.summaryMr} ${advisory.irrigationMr}`
+          : `Main action for ${farmer.name}: ${advisory.summary} ${advisory.irrigation}`;
+      }
+
+      return null;
+    }
+
+    function jsonpRequest(url) {
+      return new Promise((resolve, reject) => {
+        const callbackName = `shetiJsonp_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+        const script = document.createElement("script");
+        const cleanup = () => {
+          delete window[callbackName];
+          script.remove();
+        };
+
+        window[callbackName] = (payload) => {
+          cleanup();
+          resolve(payload);
+        };
+
+        script.onerror = () => {
+          cleanup();
+          reject(new Error("JSONP request failed"));
+        };
+
+        script.src = `${url}${url.includes("?") ? "&" : "?"}callback=${callbackName}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function searchWebAnswer(message) {
+      const query = encodeURIComponent(message);
+
+      try {
+        const ddg = await jsonpRequest(`https://api.duckduckgo.com/?q=${query}&format=json&no_html=1&no_redirect=1&skip_disambig=1`);
+        const abstract = ddg?.AbstractText || ddg?.Answer || ddg?.Definition;
+        const source = ddg?.AbstractURL || ddg?.DefinitionURL || "";
+        if (abstract) {
+          return `${t("shetiWebPrefix")} ${abstract}${source ? `\n${source}` : ""}`;
+        }
+      } catch {}
+
+      try {
+        const wiki = await jsonpRequest(`https://en.wikipedia.org/w/api.php?action=opensearch&search=${query}&limit=1&namespace=0&format=json`);
+        if (Array.isArray(wiki) && wiki[2] && wiki[2][0]) {
+          const summary = wiki[2][0];
+          const source = wiki[3] && wiki[3][0] ? wiki[3][0] : "";
+          return `${t("shetiWebPrefix")} ${summary}${source ? `\n${source}` : ""}`;
+        }
+      } catch {}
+
+      return t("shetiNoWeb");
+    }
+
+    function renderShetiMessages() {
+      els.shetiMessages.innerHTML = state.shetiMessages
+        .map((msg) => `<div class="sheti-msg ${msg.role}">${msg.text}</div>`)
+        .join("");
+      els.shetiMessages.scrollTop = els.shetiMessages.scrollHeight;
+    }
+
+    function initSpeechVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const syncVoices = () => {
+        const voices = speechSynthesis.getVoices();
+        if (voices && voices.length) state.speechVoices = voices;
+      };
+
+      syncVoices();
+      speechSynthesis.addEventListener("voiceschanged", syncVoices);
+      setTimeout(syncVoices, 250);
+      setTimeout(syncVoices, 900);
+    }
+
+    function pickSpeechVoice(voices) {
+      if (!voices || !voices.length) return null;
+
+      if (state.lang === "mr") {
+        return (
+          voices.find((voice) => /^mr(-|_)?in$/i.test(voice.lang)) ||
+          voices.find((voice) => /^hi(-|_)?in$/i.test(voice.lang)) ||
+          voices.find((voice) => /^mr/i.test(voice.lang)) ||
+          voices.find((voice) => /^hi/i.test(voice.lang)) ||
+          voices.find((voice) => /india|indian|hindi|marathi/i.test(`${voice.name} ${voice.lang}`)) ||
+          null
+        );
+      }
+
+      return (
+        voices.find((voice) => /^en(-|_)?in$/i.test(voice.lang)) ||
+        voices.find((voice) => /^en(-|_)?gb$/i.test(voice.lang)) ||
+        voices.find((voice) => /^en/i.test(voice.lang)) ||
+        null
+      );
+    }
+
+    function getForecastEmoji(condition) {
+      const value = (condition || "").toLowerCase();
+      if (value.includes("heavy rain")) return "🌧️";
+      if (value.includes("rain")) return "🌦️";
+      if (value.includes("thunder")) return "⛈️";
+      if (value.includes("cloudy")) return "☁️";
+      if (value.includes("partly")) return "⛅";
+      if (value.includes("sunny")) return "☀️";
+      if (value.includes("clear")) return "🌤️";
+      if (value.includes("warm")) return "☀️";
+      if (value.includes("dry")) return "🌤️";
+      return "⛅";
+    }
+
+    function buildTile(label, value) {
+      return `
+        <div class="tile">
+          <div class="tile-label">${label}</div>
+          <div class="tile-value">${value || "-"}</div>
+        </div>
+      `;
+    }
+
+    function buildProfileInput(label, name, value, type = "text", step = "") {
+      return `
+        <label class="profile-edit-card">
+          <span class="tile-label">${label}</span>
+          <input class="profile-input" name="${name}" type="${type}" value="${value ?? ""}" ${step ? `step="${step}"` : ""} />
+        </label>
+      `;
+    }
+
+    function updateCurrentFarmerDetails(payload) {
+      const farmer = getFarmer(state.farmerId);
+      if (!farmer) return;
+
+      farmer.name = payload.name || farmer.name;
+      farmer.nameMr = payload.name || farmer.nameMr || farmer.name;
+      farmer.village = payload.village || farmer.village;
+      farmer.villageMr = payload.village || farmer.villageMr || farmer.village;
+      farmer.district = payload.district || farmer.district;
+      farmer.districtMr = payload.district || farmer.districtMr || farmer.district;
+      farmer.region = payload.region || farmer.region;
+      farmer.regionMr = payload.region || farmer.regionMr || farmer.region;
+      farmer.soilType = payload.soilType || farmer.soilType;
+      farmer.soilTypeMr = payload.soilType || farmer.soilTypeMr || farmer.soilType;
+      farmer.irrigationSource = payload.irrigationSource || farmer.irrigationSource;
+      farmer.irrigationSourceMr = payload.irrigationSource || farmer.irrigationSourceMr || farmer.irrigationSource;
+      farmer.landSize = Number(payload.landSize) || farmer.landSize;
+
+      saveFarmers();
+    }
+
+    function playVoice(text) {
+      if (!("speechSynthesis" in window)) return;
+      if (state.speaking) {
+        speechSynthesis.cancel();
+        state.speaking = false;
+        render();
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      const voices = state.speechVoices.length ? state.speechVoices : (speechSynthesis.getVoices() || []);
+      const selectedVoice = pickSpeechVoice(voices);
+      utterance.lang = selectedVoice?.lang || (state.lang === "mr" ? "hi-IN" : "en-IN");
+      if (selectedVoice) utterance.voice = selectedVoice;
+      utterance.rate = state.lang === "mr" ? 0.92 : 0.98;
+      utterance.pitch = 1;
+      utterance.volume = 1;
+      utterance.onend = () => { state.speaking = false; render(); };
+      utterance.onerror = () => { state.speaking = false; render(); };
+      state.speaking = true;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utterance);
+      speechSynthesis.resume();
+      render();
+    }
+
+    function renderDashboard(data) {
+      const { farmer, weather, market, advisory, schemes, generatedAt } = data;
+      const name = state.lang === "mr" ? farmer.nameMr : farmer.name;
+      const village = state.lang === "mr" ? farmer.villageMr : farmer.village;
+      const district = state.lang === "mr" ? farmer.districtMr : farmer.district;
+      const region = state.lang === "mr" ? farmer.regionMr : farmer.region;
+      const soilType = state.lang === "mr" ? farmer.soilTypeMr : farmer.soilType;
+      const irrigationSource = state.lang === "mr" ? farmer.irrigationSourceMr : farmer.irrigationSource;
+      const cropName = state.lang === "mr" ? farmer.crop.nameMr : farmer.crop.name;
+      const cropStage = state.lang === "mr" ? farmer.crop.stageMr : farmer.crop.stage;
+      const harvest = state.lang === "mr" ? farmer.crop.expectedHarvestWindowMr : farmer.crop.expectedHarvestWindow;
+      const rainBand = state.lang === "mr" ? weather.rainfallBandMr : weather.rainfallBand;
+      const currentCondition = state.lang === "mr" ? weather.current.conditionMr : weather.current.condition;
+      const forecastTemps = weather.forecast.map((day) => day[2]);
+      const maxTemp = Math.max(...forecastTemps);
+      const minTemp = Math.min(...forecastTemps);
+      const chartPoints = weather.forecast.map((day, index) => {
+        const x = weather.forecast.length === 1 ? 20 : 20 + (index * (680 / (weather.forecast.length - 1)));
+        const normalized = maxTemp === minTemp ? 0.5 : (day[2] - minTemp) / (maxTemp - minTemp);
+        const y = 78 - (normalized * 42);
+        return `${x},${y}`;
+      }).join(" ");
+      const areaPoints = `20,92 ${chartPoints} 700,92`;
+      const avgRain = Math.round(weather.forecast.reduce((sum, day) => sum + day[5], 0) / weather.forecast.length);
+      const heavyRainAlert = weather.alerts.find((alert) => alert.type === "danger");
+      const pestAlert = weather.alerts.find((alert) => (alert.message || "").toLowerCase().includes("pest") || (alert.messageMr || "").includes("किड")) || weather.alerts[weather.alerts.length - 1];
+      const droughtRisk = avgRain < 25
+        ? (state.lang === "mr" ? "उच्च कोरडेपणा धोका" : "High dry-spell risk")
+        : avgRain < 45
+          ? (state.lang === "mr" ? "मध्यम कोरडेपणा धोका" : "Moderate dry-spell risk")
+          : (state.lang === "mr" ? "कमी कोरडेपणा धोका" : "Low dry-spell risk");
+      const weatherIcon = weather.current.humidity > 65 ? "🌧️" : weather.current.temperatureC > 31 ? "☀️" : "⛅";
+      const selectedIndex = Math.min(state.selectedForecastIndex, weather.forecast.length - 1);
+      const selectedDay = weather.forecast[selectedIndex];
+      const voiceText = state.lang === "mr"
+        ? `${name} साठी सल्ला. ${advisory.summaryMr}. ${advisory.irrigationMr}. ${advisory.pestAlertMr}.`
+        : `Advisory for ${name}. ${advisory.summary}. ${advisory.irrigation}. ${advisory.pestAlert}.`;
+      const profileContent = state.editingFarmDetails
+        ? `
+          <form id="farmDetailsForm" class="profile-side">
+            <div class="profile-edit-grid">
+              ${buildProfileInput(state.lang === "mr" ? "नाव" : "Name", "name", farmer.name)}
+              ${buildProfileInput(t("village"), "village", farmer.village)}
+              ${buildProfileInput(t("district"), "district", farmer.district)}
+              ${buildProfileInput(t("region"), "region", farmer.region)}
+              ${buildProfileInput(t("soilType"), "soilType", farmer.soilType)}
+              ${buildProfileInput(t("landSize"), "landSize", farmer.landSize, "number", "0.1")}
+              ${buildProfileInput(t("irrigationSource"), "irrigationSource", farmer.irrigationSource)}
+            </div>
+            <div class="profile-edit-actions">
+              <button type="button" class="ghost" id="cancelFarmDetailsBtn">${state.lang === "mr" ? "रद्द करा" : "Cancel"}</button>
+              <button type="submit" class="primary">${state.lang === "mr" ? "तपशील जतन करा" : "Save Details"}</button>
+            </div>
+          </form>
+        `
+        : `
+          <div class="profile-side">
+            <div class="mini-grid">
+              ${buildTile(t("village"), village)}
+              ${buildTile(t("district"), district)}
+              ${buildTile(t("region"), region)}
+              ${buildTile(t("soilType"), soilType)}
+              ${buildTile(t("landSize"), `${farmer.landSize} ${t("acres")}`)}
+              ${buildTile(t("irrigationSource"), irrigationSource)}
+            </div>
+          </div>
+        `;
+
+      els.syncTime.textContent = `${t("syncPrefix")} ${new Date(generatedAt).toLocaleString(state.lang === "mr" ? "mr-IN" : "en-IN")}`;
+      els.errorMessage.className = "message error";
+      els.errorMessage.textContent = "";
+
+      els.dashboard.innerHTML = `
+        <section class="card col-12">
+          <div class="section-head">
+            <div class="section-title"><div class="icon">👤</div><h2>${t("profile")}</h2></div>
+            <button class="section-action" id="toggleFarmDetailsBtn">${state.editingFarmDetails ? (state.lang === "mr" ? "तपशील पहा" : "View Details") : (state.lang === "mr" ? "शेत तपशील अपडेट करा" : "Update Farm Details")}</button>
+          </div>
+          <div class="profile-row">
+            <div class="profile-banner">
+              <div class="tile-label" style="color:rgba(255,255,255,0.56)">${t("farmerId")}</div>
+              <div class="profile-name">${name}</div>
+              <div class="profile-id">${farmer.farmerId}</div>
+            </div>
+            ${profileContent}
+          </div>
+        </section>
+
+        <section class="card col-12">
+          <div class="section-head">
+            <div class="section-title"><div class="icon">🧰</div><h2>${state.lang === "mr" ? "उपयोगी साधने" : "Tools"}</h2></div>
+          </div>
+          <div class="tools-feature">
+            <div class="tools-flow">
+              <div class="tools-step">
+                <div class="tools-step-badge">🔎</div>
+                <div class="tools-step-label">${state.lang === "mr" ? "फोटो अपलोड करा" : "Upload Photo"}</div>
+              </div>
+              <div class="tools-arrow">›</div>
+              <div class="tools-step">
+                <div class="tools-step-badge">✅</div>
+                <div class="tools-step-label">${state.lang === "mr" ? "निकाल पहा" : "View Result"}</div>
+              </div>
+            </div>
+            <button class="tools-primary">${state.lang === "mr" ? "किड व रोग ओळखा" : "Identify Pest & Disease"}</button>
+          </div>
+          <div class="tools-grid">
+            ${toolsCatalog.map((tool) => `
+              <div class="tool-card">
+                <div class="tool-badge">${tool.icon}</div>
+                <div class="tool-name">${state.lang === "mr" ? tool.labelMr : tool.label}</div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="card col-12">
+          <div class="section-head">
+            <div class="section-title"><div class="icon">🧪</div><h2>${t("advisory")}</h2></div>
+            <div class="advisory-actions">
+              <button class="support-pill" id="supportBtn">${t("contactSupport")}</button>
+              <button class="voice-pill" id="voiceBtn">${state.speaking ? t("stopVoice") : t("playVoice")}</button>
+            </div>
+          </div>
+          <div class="advisory-list">
+            <div class="advisory-main">
+              <div class="advisory-top">
+              </div>
+              <div>
+                <div class="advisory-tag"><span class="label-with-icon"><span class="label-icon">📌</span><span>${t("recommendation")}</span></span></div>
+                <div class="advisory-summary">${state.lang === "mr" ? advisory.summaryMr : advisory.summary}</div>
+              </div>
+              <div class="score">${t("confidence")}: ${advisory.confidenceScore}%</div>
+            </div>
+            <div class="advisory-grid">
+              <div class="insight-card">
+                <div class="insight-label"><span class="label-with-icon"><span class="label-icon">💧</span><span>${t("irrigation")}</span></span></div>
+                <div class="insight-value">${state.lang === "mr" ? advisory.irrigationMr : advisory.irrigation}</div>
+              </div>
+              <div class="insight-card">
+                <div class="insight-label"><span class="label-with-icon"><span class="label-icon">🧪</span><span>${t("fertilizer")}</span></span></div>
+                <div class="insight-value">${state.lang === "mr" ? advisory.fertilizerMr : advisory.fertilizer}</div>
+              </div>
+              <div class="insight-card">
+                <div class="insight-label"><span class="label-with-icon"><span class="label-icon">⚠️</span><span>${t("pest")}</span></span></div>
+                <div class="insight-value">${state.lang === "mr" ? advisory.pestAlertMr : advisory.pestAlert}</div>
+              </div>
+              <div class="insight-card">
+                <div class="insight-label"><span class="label-with-icon"><span class="label-icon">🛡️</span><span>${t("preventive")}</span></span></div>
+                <div class="insight-value">${state.lang === "mr" ? advisory.preventiveActionMr : advisory.preventiveAction}</div>
+              </div>
+            </div>
+            <div class="alert-row">
+              ${weather.alerts.map((alert) => `<div class="alert ${alert.type}">${state.lang === "mr" ? alert.messageMr : alert.message}</div>`).join("")}
+            </div>
+          </div>
+        </section>
+
+        <section class="card col-6 square-panel">
+          <div class="section-head">
+            <div class="section-title"><div class="icon">📊</div><h2>${t("market")}</h2></div>
+          </div>
+          <div class="advisory-list">
+            ${buildTile(`<span class="label-with-icon"><span class="label-icon">💹</span><span>${t("marketPrice")}</span></span>`, `₹${market.pricePerQuintal}/quintal`)}
+            ${buildTile(`<span class="label-with-icon"><span class="label-icon">📈</span><span>${t("trend")}</span></span>`, trendLabel(market.trend))}
+            ${buildTile(`<span class="label-with-icon"><span class="label-icon">🕒</span><span>${t("bestSell")}</span></span>`, state.lang === "mr" ? market.bestTimeToSellMr : market.bestTimeToSell)}
+            <div class="tile" style="background:linear-gradient(135deg, #f3fbf5, #e8f7ec); border-color: rgba(31,138,76,0.12); color:var(--soil)">
+              <div class="tile-value" style="margin-top:0">${state.lang === "mr" ? market.insightMr : market.insight}</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card col-6 square-panel">
+          <div class="section-head">
+            <div class="section-title"><div class="icon">🌾</div><h2>${t("cropInfo")}</h2></div>
+          </div>
+          <div class="advisory-list">
+            ${buildTile(`<span class="label-with-icon"><span class="label-icon">🌱</span><span>${t("currentCrops")}</span></span>`, cropName)}
+            ${buildTile(`<span class="label-with-icon"><span class="label-icon">📅</span><span>${t("sowingDate")}</span></span>`, formatDate(farmer.crop.sowingDate))}
+            ${buildTile(`<span class="label-with-icon"><span class="label-icon">🌿</span><span>${t("cropStage")}</span></span>`, cropStage)}
+            ${buildTile(`<span class="label-with-icon"><span class="label-icon">🚜</span><span>${t("expectedHarvest")}</span></span>`, harvest)}
+          </div>
+        </section>
+
+        <section class="card col-12">
+          <div class="section-head">
+            <div class="section-title"><div class="icon">🌦</div><h2>Weather & Risk Panel</h2></div>
+          </div>
+          <div class="weather-console">
+            <div class="weather-console-top">
+              <div class="weather-hero">
+                <div class="weather-icon">${weatherIcon}</div>
+                <div>
+                  <div class="weather-main-temp">${weather.current.temperatureC}<span class="weather-unit">°C</span></div>
+                  <div class="weather-meta">
+                    <div>${t("rainfallPrediction")}: ${avgRain}%</div>
+                    <div>${t("humidity")}: ${weather.current.humidity}%</div>
+                    <div>${state.lang === "mr" ? "वारा" : "Wind"}: ${weather.current.humidity < 55 ? "11" : "14"} km/h</div>
+                  </div>
+                </div>
+              </div>
+              <div class="weather-side">
+                <div class="weather-side-title">${t("weather")}</div>
+                <div class="weather-side-meta">
+                  ${new Date(generatedAt).toLocaleDateString(state.lang === "mr" ? "mr-IN" : "en-IN", { weekday: "long", day: "numeric", month: "long" })}<br />
+                  ${new Date(generatedAt).toLocaleTimeString(state.lang === "mr" ? "mr-IN" : "en-IN", { hour: "numeric", minute: "2-digit" })}<br />
+                  ${currentCondition}
+                </div>
+              </div>
+            </div>
+
+            <div class="weather-tabs">
+              <div class="weather-tab active">${state.lang === "mr" ? "तापमान" : "Temperature"}</div>
+              <div class="weather-tab">${state.lang === "mr" ? "पाऊस" : "Precipitation"}</div>
+              <div class="weather-tab">${state.lang === "mr" ? "वारा" : "Wind"}</div>
+            </div>
+
+            <div class="weather-chart">
+              <svg viewBox="0 0 720 110" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="weatherAreaFill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(242,201,76,0.38)" />
+                    <stop offset="100%" stop-color="rgba(242,201,76,0.04)" />
+                  </linearGradient>
+                </defs>
+                <polyline points="${chartPoints}" fill="none" stroke="#f2c94c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <polygon points="${areaPoints}" fill="rgba(242,201,76,0.22)"></polygon>
+              </svg>
+              <div class="weather-chart-labels">
+                ${weather.forecast.map((day) => `<span>${day[2]}</span>`).join("")}
+              </div>
+            </div>
+
+            <div class="forecast-grid" style="margin-top:14px">
+              ${weather.forecast.map((day, index) => `
+                <div class="tile forecast-card ${index === selectedIndex ? "active" : ""}" data-forecast-index="${index}" style="background:rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.1); color:#fff; box-shadow:none;">
+                  <div class="tile-label" style="color:rgba(255,255,255,0.66)">${state.lang === "mr" ? day[1] : day[0]}</div>
+                  <div class="forecast-icon">${getForecastEmoji(day[3])}</div>
+                  <div class="tile-value" style="font-size:24px;color:#fff">${day[2]}°C</div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="forecast-detail">
+              <div>
+                <div class="forecast-detail-title">${state.lang === "mr" ? selectedDay[1] : selectedDay[0]} • ${state.lang === "mr" ? selectedDay[4] : selectedDay[3]}</div>
+                <div class="forecast-detail-meta">
+                  ${state.lang === "mr" ? "निवडलेल्या दिवसासाठी विस्तृत अंदाज व धोका माहिती." : "Detailed forecast and risk details for the selected day."}
+                </div>
+              </div>
+              <div class="forecast-detail-stats">
+                <div class="forecast-detail-stat">
+                  <div class="k">${t("rainfallPrediction")}</div>
+                  <div class="v">${selectedDay[5]}%</div>
+                </div>
+                <div class="forecast-detail-stat">
+                  <div class="k">${state.lang === "mr" ? "स्थिती" : "Condition"}</div>
+                  <div class="v">${state.lang === "mr" ? selectedDay[4] : selectedDay[3]}</div>
+                </div>
+                <div class="forecast-detail-stat">
+                  <div class="k">${state.lang === "mr" ? "तापमान" : "Temperature"}</div>
+                  <div class="v">${selectedDay[2]}°C</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="risk-strip">
+              <div class="risk-card">
+                <div class="risk-title">${state.lang === "mr" ? "जोरदार पाऊस" : "Heavy Rain"}</div>
+                <div class="risk-value">${heavyRainAlert ? (state.lang === "mr" ? heavyRainAlert.messageMr : heavyRainAlert.message) : rainBand}</div>
+              </div>
+              <div class="risk-card">
+                <div class="risk-title">${state.lang === "mr" ? "दुष्काळ" : "Drought"}</div>
+                <div class="risk-value">${droughtRisk}</div>
+              </div>
+              <div class="risk-card">
+                <div class="risk-title">${state.lang === "mr" ? "किड धोका" : "Pest Risk"}</div>
+                <div class="risk-value">${pestAlert ? (state.lang === "mr" ? pestAlert.messageMr : pestAlert.message) : (state.lang === "mr" ? advisory.pestAlertMr : advisory.pestAlert)}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card col-12">
+          <div class="section-head">
+            <div class="section-title"><div class="icon">📜</div><h2>${t("schemes")}</h2></div>
+          </div>
+          <div class="scheme-list horizontal">
+            ${schemes.map((scheme) => `
+              <div class="scheme-card">
+                <div class="scheme-title">${state.lang === "mr" ? scheme.nameMr : scheme.name}</div>
+                <div class="scheme-sub">${state.lang === "mr" ? scheme.descriptionMr : scheme.description}</div>
+                <div class="scheme-badge">${t("subsidy")}: ${state.lang === "mr" ? scheme.subsidyMr : scheme.subsidy}</div>
+                <button class="scheme-action">${t("apply")}</button>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="col-12 footer-band">
+          <div class="footer-panel">
+            <div class="footer-kicker">${state.lang === "mr" ? "आजचा सल्ला" : "Today’s Guidance"}</div>
+            <div class="footer-title">${state.lang === "mr" ? advisory.summaryMr : advisory.summary}</div>
+            <div class="footer-copy">
+              ${state.lang === "mr"
+                ? `${name} साठी मुख्य कृती: ${advisory.irrigationMr}`
+                : `Primary action for ${name}: ${advisory.irrigation}`}
+            </div>
+            <div class="footer-actions">
+              <div class="footer-chip">${state.lang === "mr" ? "Sheti ला विचारा" : "Ask Sheti"}</div>
+              <div class="footer-chip">${state.lang === "mr" ? "मंडी भाव पहा" : "Check mandi price"}</div>
+              <div class="footer-chip">${state.lang === "mr" ? "योजना अर्ज" : "Scheme apply"}</div>
+            </div>
+          </div>
+
+          <div class="footer-panel">
+            <div class="footer-kicker">${state.lang === "mr" ? "शेत स्थिती" : "Farm Status"}</div>
+            <div class="footer-metric" style="margin-top:10px">
+              <div class="footer-metric-row">
+                <span>${state.lang === "mr" ? "पाऊस" : "Rain"}</span>
+                <div class="footer-metric-bar"><span style="width:${avgRain}%"></span></div>
+                <strong>${avgRain}%</strong>
+              </div>
+              <div class="footer-metric-row">
+                <span>${state.lang === "mr" ? "आर्द्रता" : "Humidity"}</span>
+                <div class="footer-metric-bar"><span style="width:${weather.current.humidity}%"></span></div>
+                <strong>${weather.current.humidity}%</strong>
+              </div>
+              <div class="footer-metric-row">
+                <span>${state.lang === "mr" ? "सल्ला" : "Advisory"}</span>
+                <div class="footer-metric-bar"><span style="width:${advisory.confidenceScore}%"></span></div>
+                <strong>${advisory.confidenceScore}%</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-panel">
+            <div class="footer-kicker">${state.lang === "mr" ? "त्वरित माहिती" : "Quick Snapshot"}</div>
+            <div class="footer-copy">
+              ${state.lang === "mr"
+                ? `${cropName} • ${region} • ${rainBand}`
+                : `${cropName} • ${region} • ${rainBand}`}
+            </div>
+            <div class="footer-copy">
+              ${state.lang === "mr"
+                ? `शेवटचे समक्रमण: ${new Date(generatedAt).toLocaleString("mr-IN")}`
+                : `Last sync: ${new Date(generatedAt).toLocaleString("en-IN")}`}
+            </div>
+            <div class="footer-copy">
+              ${state.lang === "mr"
+                ? `किड धोका: ${pestAlert ? pestAlert.messageMr : advisory.pestAlertMr}`
+                : `Pest watch: ${pestAlert ? pestAlert.message : advisory.pestAlert}`}
+            </div>
+          </div>
+        </section>
+
+        <section class="col-12 contact-band">
+          <div class="section-head" style="margin-bottom:0">
+            <div class="section-title"><div class="icon">📞</div><h2>${state.lang === "mr" ? "संपर्क सहाय्य" : "Contact Support"}</h2></div>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-card">
+              <div class="contact-role">${state.lang === "mr" ? "कृषी तज्ञ" : "Agricultural Expert"}</div>
+              <div class="contact-name">${state.lang === "mr" ? "डॉ. माया देशमुख" : "Dr. Maya Deshmukh"}</div>
+              <div class="contact-phone">+91 98765 41021</div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-role">${state.lang === "mr" ? "कृषी सहाय्यक" : "Agricultural Assistant"}</div>
+              <div class="contact-name">${state.lang === "mr" ? "सचिन पाटील" : "Sachin Patil"}</div>
+              <div class="contact-phone">+91 98765 41022</div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-role">${state.lang === "mr" ? "तालुका कृषी अधिकारी" : "Taluka Agricultural Officer"}</div>
+              <div class="contact-name">${state.lang === "mr" ? "नेहा जाधव" : "Neha Jadhav"}</div>
+              <div class="contact-phone">+91 98765 41023</div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-role">${state.lang === "mr" ? "कृषी सेवा केंद्र" : "Agricultural Service Center"}</div>
+              <div class="contact-name">${state.lang === "mr" ? "ग्रीनफिल्ड सेवा केंद्र" : "GreenField Service Center"}</div>
+              <div class="contact-phone">+91 98765 41024</div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      const voiceBtn = document.getElementById("voiceBtn");
+      if (voiceBtn) {
+        voiceBtn.addEventListener("click", () => playVoice(voiceText));
+      }
+
+      const supportBtn = document.getElementById("supportBtn");
+      if (supportBtn) {
+        supportBtn.addEventListener("click", () => {
+          alert(t("supportMessage"));
+        });
+      }
+
+      const toggleFarmDetailsBtn = document.getElementById("toggleFarmDetailsBtn");
+      if (toggleFarmDetailsBtn) {
+        toggleFarmDetailsBtn.addEventListener("click", () => {
+          state.editingFarmDetails = !state.editingFarmDetails;
+          render();
+        });
+      }
+
+      const cancelFarmDetailsBtn = document.getElementById("cancelFarmDetailsBtn");
+      if (cancelFarmDetailsBtn) {
+        cancelFarmDetailsBtn.addEventListener("click", () => {
+          state.editingFarmDetails = false;
+          render();
+        });
+      }
+
+      const farmDetailsForm = document.getElementById("farmDetailsForm");
+      if (farmDetailsForm) {
+        farmDetailsForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const formData = new FormData(farmDetailsForm);
+          updateCurrentFarmerDetails({
+            name: String(formData.get("name") || "").trim(),
+            village: String(formData.get("village") || "").trim(),
+            district: String(formData.get("district") || "").trim(),
+            region: String(formData.get("region") || "").trim(),
+            soilType: String(formData.get("soilType") || "").trim(),
+            landSize: String(formData.get("landSize") || "").trim(),
+            irrigationSource: String(formData.get("irrigationSource") || "").trim()
+          });
+          state.editingFarmDetails = false;
+          render();
+        });
+      }
+
+      document.querySelectorAll("[data-forecast-index]").forEach((node) => {
+        node.addEventListener("click", () => {
+          state.selectedForecastIndex = Number(node.getAttribute("data-forecast-index")) || 0;
+          render();
+        });
+      });
+
+      if (!state.shetiMessages.length) {
+        state.shetiMessages = [{ role: "bot", text: t("shetiWelcome") }];
+      }
+      renderShetiMessages();
+    }
+
+    function render() {
+      renderStaticText();
+      const currentData = buildDashboardData(state.farmerId);
+      const data = currentData || loadCache();
+
+      if (!data) {
+        els.dashboard.innerHTML = "";
+        els.errorMessage.textContent = t("notFound");
+        els.errorMessage.className = "message error show";
+        return;
+      }
+
+      if (!currentData) {
+        els.errorMessage.textContent = t("notFound");
+        els.errorMessage.className = "message error show";
+      }
+
+      saveCache(data);
+      renderDashboard(data);
+    }
+
+    function setFarmer(id) {
+      state.farmerId = id.toUpperCase().trim();
+      const url = new URL(location.href);
+      url.searchParams.set("farmerId", state.farmerId);
+      history.replaceState({}, "", url);
+      render();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.lang = button.dataset.lang;
+        state.shetiMessages = state.shetiMessages.length ? [{ role: "bot", text: t("shetiWelcome") }] : [];
+        render();
+      });
+    });
+
+    els.shetiToggle.addEventListener("click", () => {
+      state.shetiOpen = !state.shetiOpen;
+      renderStaticText();
+      renderShetiMessages();
+    });
+
+    els.shetiClose.addEventListener("click", () => {
+      state.shetiOpen = false;
+      renderStaticText();
+    });
+
+    async function submitShetiMessage() {
+      const value = els.shetiInput.value.trim();
+      if (!value || state.shetiSearchInFlight) return;
+      const data = buildDashboardData(state.farmerId) || loadCache();
+      pushShetiMessage("user", value);
+      const localReply = data ? buildShetiReply(value, data) : null;
+
+      if (localReply) {
+        pushShetiMessage("bot", localReply);
+      } else {
+        state.shetiSearchInFlight = true;
+        pushShetiMessage("bot", t("shetiSearching"));
+      }
+
+      els.shetiInput.value = "";
+      state.shetiOpen = true;
+      renderStaticText();
+      renderShetiMessages();
+
+      if (!localReply) {
+        const webReply = await searchWebAnswer(value);
+        state.shetiSearchInFlight = false;
+        state.shetiMessages[state.shetiMessages.length - 1] = { role: "bot", text: webReply };
+        renderStaticText();
+        renderShetiMessages();
+      }
+    }
+
+    els.shetiSend.addEventListener("click", submitShetiMessage);
+    els.shetiInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") submitShetiMessage();
+    });
+
+    restoreFarmers();
+    initSpeechVoices();
+    render();
+  </script>
+</body>
+</html>
